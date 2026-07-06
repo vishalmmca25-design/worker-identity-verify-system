@@ -45,136 +45,160 @@ export default function RosterPage() {
   };
 
   return (
-    <div className="flex h-full flex-col gap-6 p-8">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-7xl p-6 md:p-8 space-y-6">
+      {/* Top Header Section */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
-          <h1 className="font-display text-2xl uppercase tracking-wide text-bone-100">
-            Worker Roster
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Worker Details
           </h1>
-          <p className="font-mono text-xs text-steel-400">
-            {workers.length} enrolled · {workers.filter((w) => w.active).length} active
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            {workers.length} enrolled ·{" "}
+            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+              {workers.filter((w) => w.active).length} active
+            </span>
           </p>
         </div>
         <button
           onClick={() => setModalOpen(true)}
-          className="rounded bg-safety-500 px-5 py-2.5 font-display text-sm uppercase tracking-wider text-graphite-950 transition-colors hover:bg-safety-400"
+          className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-200"
         >
           + Enroll Worker
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-graphite-800">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="border-b border-graphite-800 bg-graphite-900">
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Photo
-              </th>
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Worker
-              </th>
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Role
-              </th>
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Site
-              </th>
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Assignment
-              </th>
-              <th className="px-4 py-3 font-display text-xs uppercase tracking-wider text-steel-400">
-                Status
-              </th>
-              <th className="px-4 py-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading && (
-              <tr>
-                <td colSpan={7} className="px-4 py-8 text-center font-mono text-xs text-steel-400">
-                  Loading roster…
-                </td>
+      {/* Roster Table Container */}
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/50">
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Photo
+                </th>
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Worker
+                </th>
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Role
+                </th>
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Site
+                </th>
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Assignment
+                </th>
+                <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Status
+                </th>
+                <th className="px-6 py-3.5"></th>
               </tr>
-            )}
-            {!loading && workers.length === 0 && (
-              <tr>
-                <td colSpan={7} className="px-4 py-8 text-center font-mono text-xs text-steel-400">
-                  No workers enrolled yet. Click "Enroll Worker" to add one.
-                </td>
-              </tr>
-            )}
-            {workers.map((w) => (
-              <tr key={w.worker_id} className="border-b border-graphite-800 bg-graphite-900/40">
-                <td className="px-4 py-3">
-                  <img
-                    src={`/photos/enrollment/${w.worker_id}.jpg`}
-                    alt=""
-                    className="h-12 w-12 rounded object-cover border border-graphite-700"
-                  />
-                </td>
-                <td className="px-4 py-3">
-                  <p className="text-sm text-bone-100">{w.name}</p>
-                  <p className="font-mono text-[11px] text-steel-400">{w.worker_id}</p>
-                </td>
-                <td className="px-4 py-3 text-sm text-bone-200">{w.role || "—"}</td>
-                <td className="px-4 py-3 text-sm text-bone-200">{w.site || "—"}</td>
-                <td className="px-4 py-3 text-sm text-bone-200">
-                  {editingId === w.worker_id ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        autoFocus
-                        value={editValue}
-                        onChange={(e) => setEditValue(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && saveAssignment(w.worker_id)}
-                        className="w-48 rounded border border-graphite-700 bg-graphite-850 px-2 py-1 text-xs text-bone-100 outline-none focus:border-safety-500"
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              {loading && (
+                <tr>
+                  <td colSpan={7} className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-2 animate-pulse">
+                      Loading roster…
+                    </span>
+                  </td>
+                </tr>
+              )}
+              {!loading && workers.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+                    No workers enrolled yet. Click "Enroll Worker" to add one.
+                  </td>
+                </tr>
+              )}
+              {!loading &&
+                workers.map((w) => (
+                  <tr
+                    key={w.worker_id}
+                    className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors duration-150"
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <img
+                        src={`/photos/enrollment/${w.worker_id}.jpg`}
+                        alt=""
+                        className="h-10 w-10 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-800"
                       />
-                      <button
-                        onClick={() => saveAssignment(w.worker_id)}
-                        className="font-mono text-[11px] text-gate-green hover:underline"
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <p className="text-sm font-medium text-slate-900 dark:text-white">
+                        {w.name}
+                      </p>
+                      <p className="text-xs font-mono text-slate-400 dark:text-slate-500">
+                        {w.worker_id}
+                      </p>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {w.role || <span className="text-slate-300 dark:text-slate-600">—</span>}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {w.site || <span className="text-slate-300 dark:text-slate-600">—</span>}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {editingId === w.worker_id ? (
+                        <div className="flex items-center gap-2">
+                          <input
+                            autoFocus
+                            value={editValue}
+                            onChange={(e) => setEditValue(e.target.value)}
+                            onKeyDown={(e) => e.key === "Enter" && saveAssignment(w.worker_id)}
+                            className="w-48 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
+                          />
+                          <button
+                            onClick={() => saveAssignment(w.worker_id)}
+                            className="text-xs font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                          >
+                            Save
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => startEditAssignment(w)}
+                          className="text-left font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                          title="Click to edit"
+                        >
+                          {w.assignment || (
+                            <span className="text-xs text-slate-400 dark:text-slate-500 italic">
+                              + Set assignment
+                            </span>
+                          )}
+                        </button>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span
+                        className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${
+                          w.active
+                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
+                            : "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400"
+                        }`}
                       >
-                        Save
+                        {w.active ? "Active" : "Revoked"}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right whitespace-nowrap text-sm font-medium">
+                      <button
+                        onClick={() => toggleActive(w)}
+                        className="mr-4 text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors"
+                      >
+                        {w.active ? "Revoke" : "Reinstate"}
                       </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => startEditAssignment(w)}
-                      className="text-left hover:text-safety-400"
-                      title="Click to edit"
-                    >
-                      {w.assignment || <span className="text-steel-400">— set assignment —</span>}
-                    </button>
-                  )}
-                </td>
-                <td className="px-4 py-3">
-                  <span
-                    className={[
-                      "rounded px-2 py-1 font-mono text-[11px] uppercase tracking-wide",
-                      w.active
-                        ? "bg-gate-green/10 text-gate-green"
-                        : "bg-gate-red/10 text-gate-red",
-                    ].join(" ")}
-                  >
-                    {w.active ? "Active" : "Revoked"}
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-right">
-                  <button
-                    onClick={() => toggleActive(w)}
-                    className="mr-3 font-mono text-[11px] text-steel-300 underline-offset-2 hover:text-safety-400 hover:underline"
-                  >
-                    {w.active ? "Revoke" : "Reinstate"}
-                  </button>
-                  <button
-                    onClick={() => remove(w)}
-                    className="font-mono text-[11px] text-steel-300 underline-offset-2 hover:text-gate-red hover:underline"
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                      <button
+                        onClick={() => remove(w)}
+                        className="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 transition-colors"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {modalOpen && (
