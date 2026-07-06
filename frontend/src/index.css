@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — industrial gate-control system: graphite surfaces, safety-orange accent */
+  --color-graphite-950: #14171a;
+  --color-graphite-900: #1c2024;
+  --color-graphite-850: #21262b;
+  --color-graphite-800: #2a3036;
+  --color-graphite-700: #3a4148;
+  --color-steel-400: #8b95a1;
+  --color-steel-300: #aab2bc;
+  --color-bone-100: #edeae2;
+  --color-bone-200: #d9d5c9;
+
+  --color-safety-500: #ff6a1a;
+  --color-safety-400: #ff8a4d;
+  --color-caution-400: #ffc233;
+
+  --color-gate-green: #34d399;
+  --color-gate-green-dim: #1f6b4d;
+  --color-gate-red: #f2545b;
+  --color-gate-red-dim: #7a2c30;
+  --color-gate-amber: #ffc233;
+  --color-gate-amber-dim: #7a5e1a;
+
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-graphite-950);
+  color: var(--color-bone-100);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-safety-500);
+  color: var(--color-graphite-950);
+}
+
+/* thin scrollbars for the industrial-panel feel */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-graphite-900); }
+::-webkit-scrollbar-thumb { background: var(--color-graphite-700); border-radius: 4px; }
